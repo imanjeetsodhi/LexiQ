@@ -1,0 +1,208 @@
+/* LexiQ Tooltip */
+.lexiq-tooltip {
+  position: fixed;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 0;
+  max-width: 320px;
+  min-width: 280px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  font-size: 14px;
+  color: #222;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.1);
+  z-index: 999999;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.2s ease-out;
+  overflow: hidden;
+}
+
+.lexiq-tooltip.lexiq-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.lexiq-content {
+  padding: 16px;
+  position: relative;
+}
+
+.lexiq-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: normal;
+  color: #555;
+  transition: all 0.15s ease;
+}
+
+.lexiq-close:hover {
+  background: #e5e5e5;
+  color: #222;
+}
+
+/* Definition */
+.lexiq-header {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.lexiq-header h3 {
+  margin: 0 0 4px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #222;
+}
+
+.lexiq-phonetic {
+  font-size: 13px;
+  color: #555;
+  font-style: italic;
+  font-weight: normal;
+}
+
+.lexiq-meaning {
+  margin-bottom: 12px;
+}
+
+.lexiq-meaning:last-child {
+  margin-bottom: 0;
+}
+
+.lexiq-pos {
+  display: inline-block;
+  background: #f5f5f5;
+  color: #555;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.lexiq-definition {
+  margin: 6px 0;
+  line-height: 1.4;
+  color: #222;
+  font-size: 14px;
+}
+
+.lexiq-example {
+  margin: 6px 0 0 0;
+  font-style: italic;
+  color: #555;
+  font-size: 13px;
+  background: #f8f8f8;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border-left: 2px solid #e0e0e0;
+}
+
+/* Error */
+.lexiq-error h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #d32f2f;
+}
+
+.lexiq-error p {
+  margin: 0;
+  color: #555;
+  line-height: 1.3;
+  font-size: 13px;
+}
+
+/* Loading */
+.lexiq-loading {
+  text-align: center;
+  padding: 20px;
+}
+
+.lexiq-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #f0f0f0;
+  border-top: 2px solid #555;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  animation: lexiq-spin 1s linear infinite;
+}
+
+@keyframes lexiq-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.lexiq-loading p {
+  margin: 0;
+  color: #555;
+  font-weight: normal;
+  font-size: 13px;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .lexiq-tooltip {
+    background: #1a1a1a;
+    border-color: #333;
+    color: #eee;
+  }
+  
+  .lexiq-header {
+    border-bottom-color: #333;
+  }
+  
+  .lexiq-header h3 {
+    color: #eee;
+  }
+  
+  .lexiq-phonetic {
+    color: #bbb;
+  }
+  
+  .lexiq-pos {
+    background: #333;
+    color: #bbb;
+  }
+  
+  .lexiq-definition {
+    color: #eee;
+  }
+  
+  .lexiq-example {
+    background: #252525;
+    color: #bbb;
+    border-left-color: #444;
+  }
+  
+  .lexiq-close {
+    background: #333;
+    color: #bbb;
+  }
+  
+  .lexiq-close:hover {
+    background: #444;
+    color: #eee;
+  }
+  
+  .lexiq-spinner {
+    border-color: #333;
+    border-top-color: #bbb;
+  }
+}
