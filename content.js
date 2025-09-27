@@ -52,21 +52,24 @@ async function fetchWordMeaning(word) {
     if (!res.ok) throw new Error("No definition found");
     const data = await res.json();
 
+    // data is an array of entries
     const entry = Array.isArray(data) ? data[0] : null;
+    if (!entry) throw new Error("No entry found");
+
     const phonetic =
       entry?.phonetics?.find((p) => p.text)?.text || entry?.phonetic || "";
     const meanings = entry?.meanings || [];
 
     let html = `
       <div class="lexiq-header">
-        <h3>${word}</h3>
+        <h3>${entry.word}</h3>
         ${phonetic ? `<span class="lexiq-phonetic">${phonetic}</span>` : ""}
       </div>
     `;
 
     const displayMeanings = meanings.slice(0, 2);
     displayMeanings.forEach((meaning) => {
-      const partOfSpeech = meaning.partOfSpeech;
+      const partOfSpeech = meaning.partOfSpeech || "";
       const definition = meaning.definitions[0]?.definition || "";
       const example = meaning.definitions[0]?.example || "";
 
